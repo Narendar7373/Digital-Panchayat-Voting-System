@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ward Nomination | EC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #fce4ec, #e8f5e9);
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #1f3a5f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .form-body {
+            padding: 35px;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER → HOME -->
+    <div class="header" onclick="window.location.href='/'">
+        <h1>Ward Member Nomination</h1>
+        <p>Election Commission of India</p>
+    </div>
+
+    <div class="form-body">
+
+        <!-- 🔴 IMPORTANT -->
+        <form method="post" enctype="multipart/form-data">
+
+            <label>Ward Number</label>
+            <input type="text" name="ward_number" required>
+
+            <label>Candidate Name</label>
+            <input type="text" name="candidate_name" required>
+
+            <label>Age</label>
+            <input type="text" name="age" required>
+
+            <label>Gender</label>
+            <input type="text" name="gender" required>
+
+            <label>Address</label>
+            <input type="text" name="address" required>
+
+            <label>Voter ID</label>
+            <input type="text" name="voter_id" required>
+
+            <label>Polling Station</label>
+            <input type="text" name="polling_station" required>
+
+            <label>Electoral Serial No</label>
+            <input type="text" name="electoral_serial_no" required>
+
+            <label>Mobile Number</label>
+            <input type="text" name="mobile_no" required>
+
+            <!-- ✅ DIRECT SUPPORT DOCUMENT UPLOAD -->
+            <label>
+                Upload Assets & Liability / Supporting Document  
+                (PDF only, max 1000KB)
+            </label>
+            <input type="file"
+                   name="support_document"
+                   accept="application/pdf"
+                   required>
+
+            <button type="submit">
+                REGISTER WARD CANDIDATE
+            </button>
+
+            <div class="note">
+                Nomination is subject to verification by the Election Officer.
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting Portal – Voter Login</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --dark-blue: #004d66;
+            --accent-green: #38a169;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --radius: 12px;
+            --font: 'Roboto', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
+            font-family: var(--font);
+        }
+
+        .login-container {
+            width: 420px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        /* CLICKABLE HEADER */
+        .header {
+            background: var(--dark-blue);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .header:hover {
+            background: #003d52;
+        }
+
+        .header i {
+            font-size: 2.5em;
+            margin: 0 8px;
+        }
+
+        .header h1 {
+            margin: 10px 0 0;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .form-section {
+            padding: 35px;
+        }
+
+        .form-section h2 {
+            color: var(--dark-blue);
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+
+        input:focus {
+            border-color: var(--dark-blue);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e8b57;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 0.75em;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- CLICK HEADER TO GO HOME -->
+    <div class="header" onclick="window.location.href='/'">
+        <i class="fas fa-landmark"></i>
+        <i class="fas fa-vote-yea"></i>
+        <h1>Election Commission</h1>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-section">
+        <h2>Voter Login</h2>
+
+        <form method="post" action="/voter">
+
+            <div class="input-group">
+                <label for="voter_id">Voter ID Number</label>
+                <input type="text"
+                       id="voter_id"
+                       name="voter_id"
+                       placeholder="Enter Voter ID (e.g. DMTL-0000001)"
+                       maxlength="20"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <button type="submit">
+                PROCEED TO VOTE
+            </button>
+        </form>
+
+        <p class="note">
+            Authorized access only. All voting activities are securely monitored.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

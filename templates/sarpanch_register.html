@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sarpanch Nomination | EC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #f1f8e9);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #004d66;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .form-body {
+            padding: 35px;
+        }
+
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            color: #004d66;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 14px;
+            background: #38a169;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2f855a;
+        }
+
+        .note {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER → HOME -->
+    <div class="header" onclick="window.location.href='/'">
+        <h1>Online Nomination – Sarpanch</h1>
+        <p>Election Commission of India</p>
+    </div>
+
+    <div class="form-body">
+
+        <!-- 🔴 IMPORTANT: multipart/form-data -->
+        <form method="post" enctype="multipart/form-data">
+
+            <h2>Nomination Details</h2>
+            <div class="grid">
+                <div><label>Nomination For</label><input type="text" name="nomination_for" required></div>
+                <div><label>Year</label><input type="text" name="year" required></div>
+                <div><label>Election For</label><input type="text" name="election_for" required></div>
+                <div><label>District</label><input type="text" name="district" required></div>
+                <div><label>Mandal</label><input type="text" name="mandal" required></div>
+                <div><label>Gram Panchayat</label><input type="text" name="grampanchayat" required></div>
+            </div>
+
+            <h2>Candidate Details</h2>
+            <div class="grid">
+                <div><label>Name (Telugu)</label><input type="text" name="candidate_name_telugu" required></div>
+                <div><label>Name</label><input type="text" name="candidate_name" required></div>
+                <div><label>Relation</label><input type="text" name="relation" required></div>
+                <div><label>Father / Mother / Husband</label><input type="text" name="guardian_name" required></div>
+                <div><label>Age</label><input type="text" name="age" required></div>
+                <div><label>Gender</label><input type="text" name="gender" required></div>
+                <div class="full"><label>Address</label><input type="text" name="address" required></div>
+                <div><label>Polling Station</label><input type="text" name="polling_station" required></div>
+                <div><label>Electoral Serial No</label><input type="text" name="electoral_serial_no" required></div>
+                <div><label>Education</label><input type="text" name="education" required></div>
+                <div><label>Occupation</label><input type="text" name="occupation" required></div>
+                <div><label>Mobile No</label><input type="text" name="mobile_no" required></div>
+
+                <!-- ✅ DIRECT PDF UPLOAD -->
+                <div class="full">
+                    <label>
+                        Upload Assets & Liability / Supporting Document (PDF only, max 1000KB)
+                    </label>
+                    <input type="file"
+                           name="support_document"
+                           accept="application/pdf"
+                           required>
+                </div>
+            </div>
+
+            <h2>Proposer Details</h2>
+            <div class="grid">
+                <div><label>Proposer Name</label><input type="text" name="proposer_name" required></div>
+                <div><label>Proposer Serial No</label><input type="text" name="proposer_serial_no" required></div>
+            </div>
+
+            <button type="submit">SUBMIT NOMINATION</button>
+
+            <div class="note">
+                Online submission is valid only after physical verification
+                by the Returning Officer.
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

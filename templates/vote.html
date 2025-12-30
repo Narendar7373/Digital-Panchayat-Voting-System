@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official E-Ballot | Cast Your Vote</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-header: #004d99;
+            --accent-green: #2ecc71;
+            --background-color: #f4f7f6;
+            --card-background: #ffffff;
+            --border-radius: 12px;
+            --font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* TOP NAV */
+        .top-nav {
+            background: var(--dark-header);
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .ballot-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-background);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .ballot-header {
+            background-color: var(--dark-header);
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+        }
+
+        .ballot-form-body {
+            padding: 40px;
+        }
+
+        h3 {
+            color: var(--dark-header);
+            margin-top: 30px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .candidate-option {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .candidate-option label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+
+        .candidate-option input {
+            margin-right: 12px;
+        }
+
+        .submit-button-area {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .submit-button {
+            padding: 16px 40px;
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+    <div><b>EC E-Voting Portal</b></div>
+    <a href="/">🏠 Home</a>
+</div>
+
+<div class="ballot-container">
+    <div class="ballot-header">
+        <h1>OFFICIAL E-BALLOT</h1>
+        <p>Select one candidate for each category</p>
+    </div>
+
+    <div class="ballot-form-body">
+
+        <form method="post" action="/vote/{{ voter_id }}">
+
+            <!-- SARPANCH -->
+            <h3>🏛️ Sarpanch Candidates</h3>
+            {% for c in sarpanch %}
+            <div class="candidate-option">
+                <label>
+                    <input type="radio"
+                           name="sarpanch"
+                           value="{{ c.id }}"
+                           onchange="checkSelection()">
+                    {{ c.symbol }} {{ c.candidate_name }}
+                </label>
+            </div>
+            {% endfor %}
+
+            <!-- WARD -->
+            <h3>🚲 Ward Member Candidates</h3>
+            {% for c in ward %}
+            <div class="candidate-option">
+                <label>
+                    <input type="radio"
+                           name="ward"
+                           value="{{ c.id }}"
+                           onchange="checkSelection()">
+                    {{ c.symbol }} {{ c.candidate_name }}
+                </label>
+            </div>
+            {% endfor %}
+
+            <div class="submit-button-area">
+                <button type="submit"
+                        class="submit-button"
+                        id="submitBtn"
+                        disabled>
+                    SUBMIT FINAL VOTE
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="note">
+    © 2024 Election Commission of India. All rights reserved.
+</div>
+
+<!-- VALIDATION SCRIPT -->
+<script>
+function checkSelection() {
+    const sarpanchSelected = document.querySelector('input[name="sarpanch"]:checked');
+    const wardSelected = document.querySelector('input[name="ward"]:checked');
+
+    document.getElementById("submitBtn").disabled = !(sarpanchSelected && wardSelected);
+}
+</script>
+
+</body>
+</html>

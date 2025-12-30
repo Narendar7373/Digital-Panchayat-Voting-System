@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Access - E-Voting Commission</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --dark-header: #1f3a5f;
+            --accent-red: #c0392b;
+            --button-color: #3498db;
+            --background-color: #ecf0f1;
+            --card-background: #ffffff;
+            --border-radius: 10px;
+            --font-family: 'Roboto', sans-serif;
+            --emblem-gold: #ffc107;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .admin-login-container {
+            width: 100%;
+            max-width: 400px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* HEADER */
+        .header-section {
+            background-color: var(--dark-header);
+            color: white;
+            padding: 20px 30px 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* HOME BUTTON */
+        .home-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .home-btn:hover {
+            text-decoration: underline;
+        }
+
+        .header-branding {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .icon-emblem {
+            font-size: 2.5em;
+            color: var(--emblem-gold);
+            margin-right: 15px;
+        }
+
+        .ec-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            text-align: left;
+            border-left: 2px solid white;
+            padding-left: 10px;
+        }
+
+        .ec-subtitle {
+            font-size: 0.8em;
+            font-weight: 400;
+            display: block;
+        }
+
+        .access-title {
+            font-size: 1.2em;
+            margin-top: 15px;
+            font-weight: 500;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 5px;
+        }
+
+        .form-section {
+            background-color: var(--card-background);
+            padding: 30px;
+        }
+
+        h2.portal-title {
+            color: var(--dark-header);
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-top: 6px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--button-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background-color: #2980b9;
+        }
+
+        .error-message {
+            color: var(--accent-red);
+            background: #fbecec;
+            border-left: 5px solid var(--accent-red);
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+
+        .security-warning {
+            margin-top: 25px;
+            font-size: 0.8em;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-login-container">
+
+    <div class="header-section">
+
+        <!-- HOME BUTTON -->
+        <a href="/" class="home-btn">🏠 Home</a>
+
+        <div class="header-branding">
+            <i class="fas fa-certificate icon-emblem"></i>
+            <div class="ec-title">
+                EC of India
+                <span class="ec-subtitle">Election Commission Portal</span>
+            </div>
+        </div>
+
+        <p class="access-title">ADMINISTRATOR ACCESS ONLY</p>
+    </div>
+
+    <div class="form-section">
+        <h2 class="portal-title">E-Voting Management Console</h2>
+
+        <form method="post">
+            <div class="input-group">
+                <label>Authorized Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Secure Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit" class="login-button">
+                AUTHENTICATE AND LOGIN
+            </button>
+        </form>
+
+        {% if error %}
+        <p class="error-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            Authentication Failed: Invalid Username or Password.
+        </p>
+        {% endif %}
+
+        <p class="security-warning">
+            **AUTHORIZED ACCESS ONLY:** All login attempts are recorded and monitored.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
