@@ -4,7 +4,7 @@ from flask import Flask, render_template, request, redirect, session
 from dotenv import load_dotenv
 from supabase import create_client
 
-# ================= SETUP =================
+#SETUP
 load_dotenv()
 
 app = Flask(__name__)
@@ -15,15 +15,15 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-# ================= SYMBOLS =================
+#SYMBOLS
 ELECTION_SYMBOLS = ["🌸", "🚲", "🏠", "🌳", "🔔", "📖", "☂️", "🐓", "🐄", "🪔"]
 
-# ================= HELPERS =================
+# voter count
 def all_voters_voted():
     total = supabase.table("voters").select("voter_id", count="exact").execute()
     voted = supabase.table("voters").select("voter_id", count="exact").eq("has_voted", True).execute()
     return total.count == voted.count
-
+# symbols process
 def get_next_symbol(table, ward=None):
     q = supabase.table(table).select("symbol")
     if ward:
@@ -32,7 +32,7 @@ def get_next_symbol(table, ward=None):
     for s in ELECTION_SYMBOLS:
         if s not in used:
             return s
-    return "❓"
+    return "No sybmols there"
 
 def upload_pdf(file, folder):
     if not file or not file.filename.lower().endswith(".pdf"):
@@ -51,13 +51,13 @@ def upload_pdf(file, folder):
     )
     return supabase.storage.from_("nomination-documents").get_public_url(path)
 
-# ================= ROUTES =================
+# Routing to the main page
 
 @app.route("/")
 def index():
     return render_template("index.html")
 
-# ---------- VOTER ----------
+# Voter page
 @app.route("/voter", methods=["GET", "POST"])
 def voter_login():
     if all_voters_voted():
@@ -87,7 +87,7 @@ def vote(voter_id):
     if voter["has_voted"]:
         return "<script>alert('Already voted');location='/'</script>"
 
-    # ✅ ONLY APPROVED CANDIDATES
+    # ONLY APPROVED CANDIDATES
     sarpanch = supabase.table("sarpanch_nominations") \
         .select("*").eq("status", "APPROVED").execute().data
 
@@ -119,7 +119,7 @@ def vote(voter_id):
         ward=ward
     )
 
-# ---------- REGISTRATION ----------
+# REGISTRATION SARPANCH
 @app.route("/register/sarpanch", methods=["GET", "POST"])
 def register_sarpanch():
     if request.method == "POST":
@@ -129,7 +129,7 @@ def register_sarpanch():
             "symbol": get_next_symbol("sarpanch_nominations"),
             "support_document": pdf_url,
             "vote_count": 0,
-            "status": "PENDING"   # ✅ NEW
+            "status": "PENDING"   # NEW
         }).execute()
         return "<script>alert('Sarpanch registered. Awaiting admin approval');location='/'</script>"
     return render_template("sarpanch_register.html")
@@ -145,12 +145,12 @@ def register_ward():
             "symbol": get_next_symbol("ward_nominations", ward_no),
             "support_document": pdf_url,
             "vote_count": 0,
-            "status": "PENDING"   # ✅ NEW
+            "status": "PENDING"   #  NEW
         }).execute()
         return "<script>alert('Ward candidate registered. Awaiting admin approval');location='/'</script>"
     return render_template("ward_register.html")
 
-# ---------- ADMIN ----------
+# ADMIN 
 @app.route("/admin", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
@@ -181,7 +181,7 @@ def admin_dashboard():
 
     turnout = round((voted.count / voters.count) * 100, 2) if voters.count else 0
 
-    # ✅ PENDING CANDIDATES
+    # PENDING CANDIDATES
     sarpanch_pending = supabase.table("sarpanch_nominations") \
         .select("*").eq("status", "PENDING").execute().data
 
@@ -199,7 +199,7 @@ def admin_dashboard():
         ward_pending=ward_pending
     )
 
-# ---------- ADMIN VERIFY ----------
+# ADMIN VERIFY 
 @app.route("/admin/verify-candidate", methods=["POST"])
 def verify_candidate():
     if not session.get("admin_logged_in"):
@@ -214,7 +214,7 @@ def verify_candidate():
 
     return redirect("/admin/dashboard")
 
-# ---------- RESET & LOGOUT (UNCHANGED) ----------
+# RESET & LOGOUT (UNCHANGED)
 @app.route("/admin/reset", methods=["POST"])
 def admin_reset():
     if not session.get("admin_logged_in"):
@@ -255,6 +255,6 @@ def admin_logout():
     session.clear()
     return redirect("/")
 
-# ================= RUN =================
+# RUN
 if __name__ == "__main__":
     app.run(debug=True)
