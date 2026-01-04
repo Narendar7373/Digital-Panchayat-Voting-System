@@ -87,20 +87,37 @@ def vote(voter_id):
     if voter["has_voted"]:
         return "<script>alert('Already voted');location='/'</script>"
 
-    sarpanch = supabase.table("sarpanch_nominations").select("*").execute().data
+    # ✅ ONLY APPROVED CANDIDATES
+    sarpanch = supabase.table("sarpanch_nominations") \
+        .select("*").eq("status", "APPROVED").execute().data
+
     ward = supabase.table("ward_nominations") \
-        .select("*").eq("ward_number", voter["ward_number"]).execute().data
+        .select("*") \
+        .eq("ward_number", voter["ward_number"]) \
+        .eq("status", "APPROVED") \
+        .execute().data
 
     if request.method == "POST":
-        for table, cid in [("sarpanch_nominations", request.form["sarpanch"]),
-                           ("ward_nominations", request.form["ward"])]:
-            vc = supabase.table(table).select("vote_count").eq("id", cid).execute().data[0]["vote_count"]
-            supabase.table(table).update({"vote_count": vc + 1}).eq("id", cid).execute()
+        for table, cid in [
+            ("sarpanch_nominations", request.form["sarpanch"]),
+            ("ward_nominations", request.form["ward"])
+        ]:
+            vc = supabase.table(table).select("vote_count") \
+                .eq("id", cid).execute().data[0]["vote_count"]
+            supabase.table(table).update({"vote_count": vc + 1}) \
+                .eq("id", cid).execute()
 
-        supabase.table("voters").update({"has_voted": True}).eq("voter_id", voter_id).execute()
+        supabase.table("voters").update({"has_voted": True}) \
+            .eq("voter_id", voter_id).execute()
+
         return "<script>alert('Vote submitted successfully');location='/'</script>"
 
-    return render_template("vote.html", voter_id=voter_id, sarpanch=sarpanch, ward=ward)
+    return render_template(
+        "vote.html",
+        voter_id=voter_id,
+        sarpanch=sarpanch,
+        ward=ward
+    )
 
 # ---------- REGISTRATION ----------
 @app.route("/register/sarpanch", methods=["GET", "POST"])
@@ -111,9 +128,10 @@ def register_sarpanch():
             "candidate_name": request.form["candidate_name"],
             "symbol": get_next_symbol("sarpanch_nominations"),
             "support_document": pdf_url,
-            "vote_count": 0
+            "vote_count": 0,
+            "status": "PENDING"   # ✅ NEW
         }).execute()
-        return "<script>alert('Sarpanch registered');location='/'</script>"
+        return "<script>alert('Sarpanch registered. Awaiting admin approval');location='/'</script>"
     return render_template("sarpanch_register.html")
 
 @app.route("/register/ward", methods=["GET", "POST"])
@@ -126,9 +144,10 @@ def register_ward():
             "candidate_name": request.form["candidate_name"],
             "symbol": get_next_symbol("ward_nominations", ward_no),
             "support_document": pdf_url,
-            "vote_count": 0
+            "vote_count": 0,
+            "status": "PENDING"   # ✅ NEW
         }).execute()
-        return "<script>alert('Ward candidate registered');location='/'</script>"
+        return "<script>alert('Ward candidate registered. Awaiting admin approval');location='/'</script>"
     return render_template("ward_register.html")
 
 # ---------- ADMIN ----------
@@ -145,6 +164,11 @@ def admin_login():
         return render_template("admin_login.html", error=True)
 
     return render_template("admin_login.html")
+@app.route("/admin/notifications")
+def admin_notifications():
+    if not session.get("admin_logged_in"):
+        return redirect("/admin")
+    return render_template("admin_notifications.html")
 
 @app.route("/admin/dashboard")
 def admin_dashboard():
@@ -152,9 +176,17 @@ def admin_dashboard():
         return redirect("/admin")
 
     voters = supabase.table("voters").select("voter_id", count="exact").execute()
-    voted = supabase.table("voters").select("voter_id", count="exact").eq("has_voted", True).execute()
+    voted = supabase.table("voters").select("voter_id", count="exact") \
+        .eq("has_voted", True).execute()
 
     turnout = round((voted.count / voters.count) * 100, 2) if voters.count else 0
+
+    # ✅ PENDING CANDIDATES
+    sarpanch_pending = supabase.table("sarpanch_nominations") \
+        .select("*").eq("status", "PENDING").execute().data
+
+    ward_pending = supabase.table("ward_nominations") \
+        .select("*").eq("status", "PENDING").execute().data
 
     return render_template(
         "admin_dashboard.html",
@@ -162,26 +194,27 @@ def admin_dashboard():
         total_votes_cast=voted.count,
         turnout=turnout,
         sarpanch=supabase.table("sarpanch_nominations").select("*").execute().data,
-        ward=supabase.table("ward_nominations").select("*").execute().data
+        ward=supabase.table("ward_nominations").select("*").execute().data,
+        sarpanch_pending=sarpanch_pending,
+        ward_pending=ward_pending
     )
 
-# @app.route("/admin/reset", methods=["POST"])
-# def admin_reset():
-#     if not session.get("admin_logged_in"):
-#         return redirect("/admin")
+# ---------- ADMIN VERIFY ----------
+@app.route("/admin/verify-candidate", methods=["POST"])
+def verify_candidate():
+    if not session.get("admin_logged_in"):
+        return redirect("/admin")
 
-#     admin = supabase.table("admin").select("*") \
-#         .eq("username", request.form["username"]) \
-#         .eq("password", request.form["password"]).execute()
+    table = request.form["table"]   # sarpanch_nominations / ward_nominations
+    cid = request.form["id"]
+    action = request.form["action"] # APPROVED / REJECTED
 
-#     if not admin.data:
-#         return "<script>alert('Invalid admin credentials');location='/admin/dashboard'</script>"
+    supabase.table(table).update({"status": action}) \
+        .eq("id", cid).execute()
 
-#     supabase.table("voters").update({"has_voted": False}).neq("voter_id", "").execute()
-#     supabase.table("sarpanch_nominations").update({"vote_count": 0}).neq("id", 0).execute()
-#     supabase.table("ward_nominations").update({"vote_count": 0}).neq("id", 0).execute()
+    return redirect("/admin/dashboard")
 
-#     return "<script>alert('Election reset successful');location='/admin/dashboard'</script>"
+# ---------- RESET & LOGOUT (UNCHANGED) ----------
 @app.route("/admin/reset", methods=["POST"])
 def admin_reset():
     if not session.get("admin_logged_in"):
@@ -189,8 +222,7 @@ def admin_reset():
 
     admin = supabase.table("admin").select("*") \
         .eq("username", request.form["username"]) \
-        .eq("password", request.form["password"]) \
-        .execute()
+        .eq("password", request.form["password"]).execute()
 
     if not admin.data:
         return "<script>alert('Invalid admin credentials');location='/admin/dashboard'</script>"
@@ -200,37 +232,23 @@ def admin_reset():
     supabase.table("ward_nominations").update({"vote_count": 0}).neq("id", 0).execute()
 
     return "<script>alert('Election reset successful');location='/admin/dashboard'</script>"
+
 @app.route("/admin/reset-registrations", methods=["POST"])
 def admin_reset_registrations():
-
     if not session.get("admin_logged_in"):
         return redirect("/admin")
 
-    username = request.form.get("username")
-    password = request.form.get("password")
-
-    # 🔐 Verify admin again
-    admin = supabase.table("admin") \
-        .select("*") \
-        .eq("username", username) \
-        .eq("password", password) \
-        .execute()
+    admin = supabase.table("admin").select("*") \
+        .eq("username", request.form["username"]) \
+        .eq("password", request.form["password"]).execute()
 
     if not admin.data:
         return "<script>alert('Invalid admin credentials');location='/admin/dashboard'</script>"
 
-    # 🧹 DELETE ALL CANDIDATES (Supabase-safe)
-    supabase.table("sarpanch_nominations") \
-        .delete() \
-        .neq("id", 0) \
-        .execute()
+    supabase.table("sarpanch_nominations").delete().neq("id", 0).execute()
+    supabase.table("ward_nominations").delete().neq("id", 0).execute()
 
-    supabase.table("ward_nominations") \
-        .delete() \
-        .neq("id", 0) \
-        .execute()
-
-    return "<script>alert('All registrations deleted successfully');location='/admin/dashboard'</script>"
+    return "<script>alert('All registrations deleted');location='/admin/dashboard'</script>"
 
 @app.route("/admin/logout")
 def admin_logout():

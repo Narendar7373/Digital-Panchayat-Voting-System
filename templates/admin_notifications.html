@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Notification Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: #f0f2f5;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background: #1f3a5f;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        .top-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTAINER */
+        .container {
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .admin-box {
+            background: white;
+            padding: 30px;
+            width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1f3a5f;
+            text-align: center;
+        }
+
+        p.subtitle {
+            font-size: 13px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            font-size: 14px;
+            resize: none;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        button {
+            margin-top: 18px;
+            width: 100%;
+            padding: 12px;
+            background: #1f3a5f;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #162c45;
+        }
+
+        .success {
+            margin-top: 12px;
+            color: green;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div><b>Admin Panel</b></div>
+    <div>
+        <a href="/admin/dashboard">← Dashboard</a>
+        <a href="/">🏠 Home</a>
+        <a href="/admin/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="admin-box">
+        <h2>📢 Election Notification</h2>
+        <p class="subtitle">
+            Publish the latest election-related announcement.
+            This message will be visible to all users on the homepage.
+        </p>
+
+        <textarea id="notificationInput"
+            placeholder="Enter latest election notification..."></textarea>
+
+        <button onclick="updateNotification()">Publish Notification</button>
+
+        <div class="success" id="successMsg">
+            Notification updated successfully!
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function updateNotification() {
+        const msg = document.getElementById("notificationInput").value.trim();
+
+        if (!msg) {
+            alert("Please enter a notification message.");
+            return;
+        }
+
+        // Save only latest notification
+        localStorage.setItem("latest_notification", msg);
+
+        document.getElementById("successMsg").style.display = "block";
+        document.getElementById("notificationInput").value = "";
+    }
+</script>
+
+</body>
+</html>

@@ -3,188 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration Access - E-Voting Commission</title>
+    <title>Election Commission of India | Administrator Login</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         :root {
-            --dark-header: #1f3a5f;
-            --accent-red: #c0392b;
-            --button-color: #3498db;
-            --background-color: #ecf0f1;
-            --card-background: #ffffff;
-            --border-radius: 10px;
-            --font-family: 'Roboto', sans-serif;
-            --emblem-gold: #ffc107;
+            --blue: #1f3a5f;
+            --green: #138808;
+            --saffron: #ff9933;
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --danger: #c0392b;
+            --font: 'Inter', sans-serif;
         }
 
         body {
-            font-family: var(--font-family);
-            background-color: var(--background-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: var(--font);
+            color: #1a202c;
         }
 
-        .admin-login-container {
-            width: 100%;
-            max-width: 400px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-            overflow: hidden;
-            position: relative;
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: linear-gradient(
+                to right,
+                var(--saffron),
+                #ffffff,
+                var(--green)
+            );
+            border-bottom: 1px solid #ddd;
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        /* HEADER */
-        .header-section {
-            background-color: var(--dark-header);
-            color: white;
-            padding: 20px 30px 15px;
-            text-align: center;
-            position: relative;
+        .top-bar .brand {
+            cursor: pointer;
         }
 
-        /* HOME BUTTON */
-        .home-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            color: white;
+        .top-bar h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .top-bar span {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .home-link {
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.9em;
+            color: var(--blue);
+            font-size: 14px;
         }
 
-        .home-btn:hover {
-            text-decoration: underline;
-        }
-
-        .header-branding {
-            display: flex;
-            justify-content: center;
+        /* ===== PAGE LAYOUT ===== */
+        .page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
             align-items: center;
-            margin-bottom: 10px;
         }
 
-        .icon-emblem {
-            font-size: 2.5em;
-            color: var(--emblem-gold);
-            margin-right: 15px;
-        }
-
-        .ec-title {
-            font-size: 1.5em;
-            font-weight: 700;
-            text-align: left;
-            border-left: 2px solid white;
-            padding-left: 10px;
-        }
-
-        .ec-subtitle {
-            font-size: 0.8em;
-            font-weight: 400;
-            display: block;
-        }
-
-        .access-title {
-            font-size: 1.2em;
-            margin-top: 15px;
-            font-weight: 500;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            padding-top: 5px;
-        }
-
-        .form-section {
-            background-color: var(--card-background);
+        /* ===== LEFT INFO ===== */
+        .info-panel {
             padding: 30px;
         }
 
-        h2.portal-title {
-            color: var(--dark-header);
-            font-size: 1.4em;
-            margin-bottom: 25px;
-            font-weight: 700;
-            text-align: center;
+        .info-panel h2 {
+            font-size: 28px;
+            color: var(--blue);
+            margin-bottom: 15px;
         }
 
-        .input-group {
+        .info-panel p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #444;
             margin-bottom: 20px;
         }
 
+        .info-panel ul {
+            padding-left: 20px;
+            font-size: 15px;
+        }
+
+        .info-panel li {
+            margin-bottom: 10px;
+        }
+
+        /* ===== LOGIN BOX ===== */
+        .login-box {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 36px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+        }
+
+        .login-box h3 {
+            margin-top: 0;
+            color: var(--blue);
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
         label {
+            display: block;
             font-weight: 500;
-            color: #444;
+            margin-bottom: 6px;
+            color: #333;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            margin-top: 6px;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 0.95em;
         }
 
-        .login-button {
+        input:focus {
+            border-color: var(--blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(31,58,95,0.08);
+        }
+
+        button {
             width: 100%;
             padding: 14px;
-            background-color: var(--button-color);
+            background: var(--blue);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
+            font-size: 1.05em;
             font-weight: 700;
             cursor: pointer;
+            margin-top: 10px;
         }
 
-        .login-button:hover {
-            background-color: #2980b9;
+        button:hover {
+            background: #162d4a;
         }
 
         .error-message {
-            color: var(--accent-red);
+            margin-top: 18px;
             background: #fbecec;
-            border-left: 5px solid var(--accent-red);
-            padding: 10px;
-            margin-top: 20px;
+            border-left: 5px solid var(--danger);
+            padding: 12px;
             font-size: 0.9em;
+            color: var(--danger);
         }
 
-        .security-warning {
-            margin-top: 25px;
+        .security-note {
+            margin-top: 22px;
             font-size: 0.8em;
-            color: #777;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
             text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+            line-height: 1.5;
+        }
+
+        /* ===== RESPONSIVE FALLBACK ===== */
+        @media (max-width: 900px) {
+            .page {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="admin-login-container">
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="brand" onclick="window.location.href='/'">
+        <h1>Election Commission of India</h1>
+        <span>Administrator Portal</span>
+    </div>
+    <a href="/" class="home-link">🏠 Home</a>
+</div>
 
-    <div class="header-section">
+<!-- PAGE CONTENT -->
+<div class="page">
 
-        <!-- HOME BUTTON -->
-        <a href="/" class="home-btn">🏠 Home</a>
+    <!-- LEFT PANEL -->
+    <div class="info-panel">
+        <h2>🛡️ Administrator Access</h2>
+        <p>
+            This section is restricted to authorized Election Commission officials.
+            Administrators can manage candidates, voters, notifications, and election results.
+        </p>
 
-        <div class="header-branding">
-            <i class="fas fa-certificate icon-emblem"></i>
-            <div class="ec-title">
-                EC of India
-                <span class="ec-subtitle">Election Commission Portal</span>
-            </div>
-        </div>
-
-        <p class="access-title">ADMINISTRATOR ACCESS ONLY</p>
+        <ul>
+            <li>✔ Candidate verification & approval</li>
+            <li>✔ Election scheduling & monitoring</li>
+            <li>✔ Secure vote counting & results</li>
+            <li>✔ Audit logs and system oversight</li>
+        </ul>
     </div>
 
-    <div class="form-section">
-        <h2 class="portal-title">E-Voting Management Console</h2>
+    <!-- RIGHT PANEL -->
+    <div class="login-box">
+        <h3>Admin Authentication</h3>
 
         <form method="post">
             <div class="input-group">
@@ -197,20 +236,21 @@
                 <input type="password" name="password" required>
             </div>
 
-            <button type="submit" class="login-button">
+            <button type="submit">
                 AUTHENTICATE AND LOGIN
             </button>
         </form>
 
         {% if error %}
-        <p class="error-message">
+        <div class="error-message">
             <i class="fas fa-exclamation-triangle"></i>
             Authentication Failed: Invalid Username or Password.
-        </p>
+        </div>
         {% endif %}
 
-        <p class="security-warning">
-            **AUTHORIZED ACCESS ONLY:** All login attempts are recorded and monitored.
+        <p class="security-note">
+            **AUTHORIZED ACCESS ONLY:** All administrative actions and login attempts
+            are recorded and monitored by the Election Commission of India.
         </p>
     </div>
 

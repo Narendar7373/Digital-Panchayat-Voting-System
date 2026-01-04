@@ -2,16 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Election Commission of India | E-Voting Portal</title>
+    <title>Election Commission of India | Digital Panchayat Voting</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Professional readable font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        * { box-sizing: border-box; }
+
         body {
             margin: 0;
-            height: 100vh;
-            font-family: 'Roboto', sans-serif;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6f8;
+            color: #1a202c;
+        }
+
+        /* ================= TOP NOTIFICATION ================= */
+        .top-notification {
+            background: #1f3a5f;
+            color: #ffffff;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+
+        .top-notification span {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: scroll-left 20s linear infinite;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ================= HEADER (TRICOLOUR) ================= */
+        header {
             background: linear-gradient(
                 to bottom,
                 #ff9933 0%,
@@ -19,136 +48,342 @@
                 #ffffff 55%,
                 #138808 100%
             );
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 16px 28px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: space-between;
         }
 
-        .container {
-            background: white;
-            width: 440px;
-            padding: 35px 40px;
-            border-radius: 14px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        /* HEADER */
-        .header {
-            margin-bottom: 25px;
+        .brand img {
+            height: 52px;
         }
 
-        /* MAKE IN INDIA (BOLD) */
+        .brand-text h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f3a5f;
+        }
+
+        .brand-text span {
+            font-size: 13px;
+            color: #333;
+        }
+
         .make-india {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1f3a5f;
+        }
+
+        /* ================= MAIN ================= */
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .intro h2 {
             font-size: 28px;
-            font-weight: 700;
-            letter-spacing: 1px;
+            margin-bottom: 10px;
             color: #1f3a5f;
-            margin-bottom: 6px;
         }
 
-        h1 {
+        .intro p {
+            max-width: 760px;
+            margin: auto;
+            font-size: 15.5px;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* ================= SECTIONS ================= */
+        .section {
+            margin-bottom: 55px;
+        }
+
+        .section-title {
+            font-size: 20px;
             color: #1f3a5f;
-            margin: 5px 0 0;
+            margin-bottom: 22px;
+            border-left: 5px solid #138808;
+            padding-left: 12px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            border-radius: 14px;
+            padding: 30px 24px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.12);
+        }
+
+        /* ===== Highlight Action Cards ===== */
+        .card.voter-card { background: #e8f5e9; }
+        .card.admin-card { background: #e3f2fd; }
+        .card.sarpanch-card { background: #f3e5f5; }
+        .card.ward-card { background: #fff3e0; }
+
+        .icon-circle {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 26px;
-            font-weight: 700;
         }
 
-        .subtitle {
-            font-size: 14px;
+        .card h3 {
+            margin-top: 0;
+            color: #1f3a5f;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 14.5px;
             color: #555;
-            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 24px;
         }
 
-        .ashoka {
-            font-size: 26px;
-            color: #000080;
-            margin-top: 8px;
-        }
-
-        /* BUTTONS */
         .btn {
-            display: block;
-            margin: 14px 0;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 8px;
+            padding: 12px 28px;
+            border-radius: 999px;
             text-decoration: none;
-            color: white;
-            transition: transform 0.1s, box-shadow 0.1s;
+            color: #ffffff;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 14px;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        .btn.voter { background: #138808; }
+        .btn.admin { background: #1f3a5f; }
+        .btn.sarpanch { background: #8e44ad; }
+        .btn.ward { background: #e67e22; }
+
+        /* ================= OFFICIAL INFO ================= */
+        .official-info {
+            background: #ffffff;
+            border-left: 6px solid #ff9933;
+            padding: 24px 26px;
+            border-radius: 10px;
+            margin-bottom: 55px;
         }
 
-        /* BUTTON COLORS */
-        .btn.voter {
-            background: #138808;
+        .official-info h3 {
+            margin-top: 0;
+            color: #1f3a5f;
+            font-size: 20px;
         }
 
-        .btn.admin {
-            background: #1f3a5f;
+        .official-info p {
+            font-size: 14.5px;
+            color: #444;
+            line-height: 1.6;
+            margin: 8px 0;
         }
 
-        .btn.sarpanch {
-            background: #8e44ad;
+        .official-info a {
+            color: #1f3a5f;
+            font-weight: 600;
+            text-decoration: none;
         }
 
-        .btn.ward {
-            background: #e67e22;
+        .official-info a:hover {
+            text-decoration: underline;
         }
 
-        hr {
-            margin: 28px 0;
-            border: none;
+        /* ================= HELP & SUPPORT ================= */
+        .help-support {
+            background: #ffffff;
+            border-top: 2px solid #138808;
+            padding: 40px 20px;
+        }
+
+        .help-support .content {
+            max-width: 1100px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .help-support h3 {
+            color: #1f3a5f;
+            margin-bottom: 14px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .help-support p {
+            font-size: 14.5px;
+            color: #444;
+            line-height: 1.7;
+            margin: 8px 0;
+        }
+
+        .help-support strong {
+            color: #1f3a5f;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #f8f9fa;
             border-top: 1px solid #ddd;
-        }
-
-        .note {
-            margin-top: 18px;
-            font-size: 12px;
+            padding: 18px 10px;
+            text-align: center;
+            font-size: 12.5px;
             color: #666;
-            line-height: 1.4;
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
-
-    <!-- HEADER -->
-    <div class="header">
-        <div class="make-india">MAKE IN INDIA</div>
-        <h1>Election Commission of India</h1>
-        <div class="subtitle">Official E-Voting Portal</div>
-        <div class="ashoka">☸️</div>
-    </div>
-
-    <!-- VOTER & ADMIN -->
-    <a href="/voter" class="btn voter">🗳️ Voter Login</a>
-    <a href="/admin" class="btn admin">🔐 Administrator Login</a>
-
-    <hr>
-
-    <!-- CANDIDATE REGISTRATION -->
-    <a href="/register/sarpanch" class="btn sarpanch">
-        🏛️ Sarpanch Nomination
-    </a>
-
-    <a href="/register/ward" class="btn ward">
-        🚲 Ward Member Nomination
-    </a>
-
-    <div class="note">
-        All nominations and voting activities are governed by the rules of the
-        Election Commission of India. Unauthorized access is strictly prohibited.
-    </div>
-
+<!-- TOP NOTIFICATION -->
+<div class="top-notification">
+    <span id="topNotificationText">Loading latest notification...</span>
 </div>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <img src="/static/images/eci_logo.png" alt="Election Commission of India Logo">
+            <div class="brand-text">
+                <h1>Election Commission of India</h1>
+                <span>Digital Panchayat Voting Portal</span>
+            </div>
+        </div>
+        <div class="make-india">MAKE IN INDIA</div>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+    <div class="intro">
+        <h2>🗳️ Digital Panchayat Voting</h2>
+        <p>
+            A secure, transparent, and technology-driven voting platform aimed at
+            strengthening grassroots democracy across rural India.
+        </p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Voter & Administration Access</div>
+        <div class="grid">
+            <div class="card voter-card">
+                <div class="icon-circle">🗳️</div>
+                <h3>Voter Login</h3>
+                <p>Cast your vote securely using the official digital voting system.</p>
+                <a href="/voter" class="btn voter">Proceed to Vote</a>
+            </div>
+
+            <div class="card admin-card">
+                <div class="icon-circle">🛡️</div>
+                <h3>Administrator</h3>
+                <p>Manage elections, candidates, notifications, and results.</p>
+                <a href="/admin" class="btn admin">Admin Login</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Candidate Nominations</div>
+        <div class="grid">
+            <div class="card sarpanch-card">
+                <div class="icon-circle">🏛️</div>
+                <h3>Sarpanch Nomination</h3>
+                <p>Apply digitally for Sarpanch election through a simplified process.</p>
+                <a href="/register/sarpanch" class="btn sarpanch">Apply Now</a>
+            </div>
+
+            <div class="card ward-card">
+                <div class="icon-circle">🚲</div>
+                <h3>Ward Member Nomination</h3>
+                <p>Register as a Ward Member candidate for Panchayat elections.</p>
+                <a href="/register/ward" class="btn ward">Apply Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFICIAL INFO -->
+    <div class="official-info">
+        <h3>🔗 Official Election Commission Information</h3>
+        <p>
+            This digital Panchayat voting portal is a demonstration platform.
+            For official voter services such as <strong>New Voter Registration</strong>,
+            <strong>Download of Electoral Roll</strong>, and <strong>Corrections in Voter Details</strong>,
+            please visit:
+        </p>
+        <p>
+            • <a href="https://voters.eci.gov.in/" target="_blank">https://voters.eci.gov.in</a><br>
+            • <a href="https://eci.gov.in/" target="_blank">https://eci.gov.in</a>
+        </p>
+    </div>
+
+</main>
+
+<!-- HELP & SUPPORT -->
+<section class="help-support">
+    <div class="content">
+        <h3>📞 Help & Support</h3>
+        <p><strong>Election Commission Toll-Free Number:</strong> 1950</p>
+        <p><strong>Technical Support (Call):</strong> 8008888888</p>
+        <p><strong>Technical Support (Email):</strong> technical.support@eci.india</p>
+        <p><strong>Contact Timings:</strong> 10:00 AM – 5:00 PM (Working Days)</p>
+        <p>
+            You may also visit your <strong>nearest Revenue Department</strong>
+            or local election office for in-person assistance.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © Election Commission of India • Digital Panchayat Voting System • All Rights Reserved
+</footer>
+
+<script>
+    const latest = localStorage.getItem("latest_notification");
+    const el = document.getElementById("topNotificationText");
+
+    el.textContent = latest
+        ? "📢 " + latest
+        : "📢 Welcome to the Official Digital Panchayat Voting Portal of India";
+</script>
 
 </body>
 </html>
